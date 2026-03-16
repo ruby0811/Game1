@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>갤럭시 뱅가드 | 프리미엄 슈팅 게임</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+        
+        <!-- HUD Overlay -->
+        <div id="hud">
+            <div class="top-bar">
+                <div class="score-container">
+                    <span class="label">점수</span>
+                    <span id="score-value">000,000</span>
+                    <span class="label mini">최고: <span id="high-score-value">0</span></span>
+                </div>
+                <div class="bomb-container">
+                    <span class="label">폭탄</span>
+                    <div id="bomb-icons"></div>
+                </div>
+                <div class="life-container">
+                    <div id="hp-bar-container">
+                        <div id="hp-bar-fill"></div>
+                    </div>
+                    <span id="lives-value">체력</span>
+                </div>
+            </div>
+            <div id="power-up-display"></div>
+        </div>
+
+        <!-- Menu Overlays -->
+        <div id="overlay-container" class="active">
+            <div id="main-menu" class="menu-screen active">
+                <h1 class="glitch-text" data-text="갤럭시 뱅가드">갤럭시 뱅가드</h1>
+                <p class="subtitle">프리미엄 아케이드 슈팅</p>
+                <div class="menu-options">
+                    <button id="start-btn" class="premium-btn">임무 시작</button>
+                    <button id="how-to-btn" class="premium-btn secondary">게임 방법</button>
+                </div>
+                <div class="rank-info">최고 기록: <span id="menu-high-score">0</span></div>
+            </div>
+
+            <div id="how-to-menu" class="menu-screen">
+                <h2 class="premium-text">게임 방법</h2>
+                <div class="instructions-list">
+                    <div class="instruction-item">
+                        <span class="key">WASD / ↑↓←→</span>
+                        <span class="action">이동</span>
+                    </div>
+                    <div class="instruction-item">
+                        <span class="key">Space / Z</span>
+                        <span class="action">공격</span>
+                    </div>
+                    <div class="instruction-item">
+                        <span class="key">B / X</span>
+                        <span class="action">폭탄 (화면 정리)</span>
+                    </div>
+                    <div class="instruction-item">
+                        <span class="key">아이템 (P, H, B)</span>
+                        <span class="action">강화 / 회복 / 폭탄</span>
+                    </div>
+                </div>
+                <button id="back-btn" class="premium-btn">뒤로 가기</button>
+            </div>
+
+            <div id="game-over" class="menu-screen">
+                <h2 class="danger-text">임무 실패</h2>
+                <div class="stats">
+                    <p>최종 점수: <span id="final-score">0</span></p>
+                    <p>최고 점수: <span id="final-high-score">0</span></p>
+                </div>
+                <button id="restart-btn" class="premium-btn">다시 시작</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- UI Background VFX -->
+    <div id="vfx-overlay"></div>
+
+    <script src="src/main.js"></script>
+</body>
+</html>
